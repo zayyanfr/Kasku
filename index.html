@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="glass-panel text-center header-section">
+            <div class="header-content">
+                <h1>Total Saldo Keseluruhan</h1>
+                <h2 id="total-balance" class="glow-text">Rp 0</h2>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Transaction Panel -->
+            <section class="glass-panel transaction-panel">
+                <h3>Tambah Transaksi</h3>
+                <form id="transaction-form">
+                    <div class="toggle-container">
+                        <input type="radio" id="type-income" name="transaction-type" value="income" checked>
+                        <label for="type-income" class="toggle-btn income-btn">Pemasukan</label>
+
+                        <input type="radio" id="type-expense" name="transaction-type" value="expense">
+                        <label for="type-expense" class="toggle-btn expense-btn">Pengeluaran</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Jumlah (Rp)</label>
+                        <input type="number" id="amount" placeholder="0" required min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wallet-select">Lokasi Saldo</label>
+                        <select id="wallet-select" required>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Keterangan</label>
+                        <input type="text" id="description" placeholder="Makan siang, Gaji, dll." required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Simpan Transaksi</button>
+                </form>
+            </section>
+
+            <!-- Wallets Section -->
+            <section class="wallets-panel">
+                <div class="section-header">
+                    <h3>Lokasi Saldo <span class="info-text">(riwayat keluar masuk hilang dalam 24 jam)</span></h3>
+                    <button id="add-wallet-btn" class="icon-btn" title="Tambah Lokasi Saldo">+ Tambah</button>
+                </div>
+
+                <div id="wallets-grid" class="wallets-grid">
+                    <!-- Wallet cards will be generated here -->
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="glass-panel history-panel">
+                <div class="section-header history-header">
+                    <h3>Riwayat Transaksi <span class="info-text">(hilang dalam 1 minggu)</span></h3>
+                    <div class="history-actions">
+                        <input type="text" id="search-history" placeholder="Cari lokasi saldo..." class="search-input">
+                        <button id="reset-data-btn" class="danger-btn">Reset Riwayat</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Lokasi Saldo</th>
+                                <th class="text-right">Jumlah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- History rows will be generated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="watermark">
+            <p>© 2026 Zayyan Fadhlur Rahman. Kasku - Aplikasi Pencatat Keuangan Pribadi. All rights reserved.</p>
+        </footer>
+    </div>
+    <!-- Modal for Adding Wallet -->
+    <div id="wallet-modal" class="modal-overlay hidden">
+        <div class="glass-panel modal-content">
+            <h3>Tambah Lokasi Saldo</h3>
+            <form id="wallet-form">
+                <div class="form-group">
+                    <label for="new-wallet-name">Nama Lokasi (misal: Gopay, BCA)</label>
+                    <input type="text" id="new-wallet-name" placeholder="Masukkan nama..." required>
+                </div>
+                <div class="form-group">
+                    <label for="initial-balance">Saldo Awal (Rp) - Opsional</label>
+                    <input type="number" id="initial-balance" placeholder="0" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="close-modal-btn" class="secondary-btn">Batal</button>
+                    <button type="submit" class="submit-btn">Tambah</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Reset Confirmation -->
+    <div id="reset-modal" class="modal-overlay hidden">
+        <div class="glass-panel modal-content text-center">
+            <h3 style="color: var(--accent-expense);">Peringatan Reset</h3>
+            <p style="margin-bottom: 2rem; color: var(--text-secondary);">Apakah Anda yakin ingin menghapus semua
+                riwayat transaksi?<br><br><strong>Catatan:</strong> Saldo saat ini tidak akan terpengaruh.</p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button type="button" id="cancel-reset-btn" class="secondary-btn">Batal</button>
+                <button type="button" id="confirm-reset-btn" class="danger-btn">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Delete Wallet Confirmation -->
+    <div id="delete-wallet-modal" class="modal-overlay hidden">
+        <div class="glass-panel modal-content text-center">
+            <h3 style="color: var(--accent-expense);">Hapus Lokasi Saldo</h3>
+            <p style="margin-bottom: 2rem; color: var(--text-secondary);">Apakah Anda yakin ingin menghapus lokasi saldo
+                <strong id="delete-wallet-name-display"
+                    style="color: var(--text-primary);"></strong>?<br><br><strong>Perhatian:</strong> Semua riwayat
+                transaksi untuk lokasi ini juga akan terhapus secara permanen!
+            </p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button type="button" id="cancel-delete-wallet-btn" class="secondary-btn">Batal</button>
+                <button type="button" id="confirm-delete-wallet-btn" class="danger-btn">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
