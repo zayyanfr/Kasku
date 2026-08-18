@@ -361,7 +361,7 @@ deleteWalletModal.addEventListener('click', (e) => {
 });
 
 // What's New Feature
-const currentAppVersion = '1.1.0';
+const currentAppVersion = '1.1.1';
 const whatsNewModal = document.getElementById('whats-new-modal');
 const closeWhatsNewBtn = document.getElementById('close-whats-new-btn');
 
