@@ -360,5 +360,23 @@ deleteWalletModal.addEventListener('click', (e) => {
     }
 });
 
+// What's New Feature
+const currentAppVersion = '1.1.0';
+const whatsNewModal = document.getElementById('whats-new-modal');
+const closeWhatsNewBtn = document.getElementById('close-whats-new-btn');
+
+const checkWhatsNew = () => {
+    const hasSeenVersion = localStorage.getItem(`seen_version_${currentAppVersion}`);
+    if (!hasSeenVersion) {
+        whatsNewModal.classList.remove('hidden');
+    }
+};
+
+closeWhatsNewBtn.addEventListener('click', () => {
+    whatsNewModal.classList.add('hidden');
+    localStorage.setItem(`seen_version_${currentAppVersion}`, 'true');
+});
+
 // Initial Render
 updateDashboard();
+checkWhatsNew();
