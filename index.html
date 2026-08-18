@@ -55,6 +55,21 @@
                 </form>
             </section>
 
+            <!-- Today Summary Panel -->
+            <section class="glass-panel summary-panel">
+                <h3>Ringkasan Hari Ini</h3>
+                <div class="summary-cards">
+                    <div class="summary-card income">
+                        <span class="summary-label">Pemasukan</span>
+                        <span class="summary-amount stat-income" id="today-income">Rp 0</span>
+                    </div>
+                    <div class="summary-card expense">
+                        <span class="summary-label">Pengeluaran</span>
+                        <span class="summary-amount stat-expense" id="today-expense">Rp 0</span>
+                    </div>
+                </div>
+            </section>
+
             <!-- Wallets Section -->
             <section class="wallets-panel">
                 <div class="section-header">
@@ -96,8 +111,10 @@
 
         <footer class="watermark">
             <p>© 2026 Zayyan Fadhlur Rahman. Kasku - Aplikasi Pencatat Keuangan Pribadi. All rights reserved.</p>
+            <span class="version-text">v1.0.0</span>
         </footer>
     </div>
+
     <!-- Modal for Adding Wallet -->
     <div id="wallet-modal" class="modal-overlay hidden">
         <div class="glass-panel modal-content">

@@ -81,6 +81,24 @@ const updateDashboard = () => {
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const now = new Date().getTime();
 
+    // Calculate Global Daily Stats
+    let totalDailyIncome = 0;
+    let totalDailyExpense = 0;
+    const todayStringGlobal = new Date().toDateString();
+
+    transactions.forEach(trx => {
+        const trxDateString = new Date(trx.date).toDateString();
+        if (trxDateString === todayStringGlobal) {
+            if (trx.type === 'income') totalDailyIncome += trx.amount;
+            else totalDailyExpense += trx.amount;
+        }
+    });
+
+    const todayIncomeEl = document.getElementById('today-income');
+    const todayExpenseEl = document.getElementById('today-expense');
+    if (todayIncomeEl) todayIncomeEl.textContent = formatRupiah(totalDailyIncome);
+    if (todayExpenseEl) todayExpenseEl.textContent = formatRupiah(totalDailyExpense);
+
     // Render Wallets
     walletsGrid.innerHTML = '';
     walletSelect.innerHTML = '';
